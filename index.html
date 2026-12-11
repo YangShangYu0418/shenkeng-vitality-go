@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="查找新北市深坑區的運動、藝文與樂齡課程，依時段篩選並直接前往主辦單位查詢報名。">
   <meta name="theme-color" content="#f7f5e9">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://shenkeng-course-intake.jingmeigpt.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>深坑活力 Go｜在地課程與活動</title>
   <link rel="icon" href="./shenkeng.webp" type="image/webp">
   <link rel="stylesheet" href="./styles.css">
@@ -14,7 +15,7 @@
   <a class="skip" href="#classes">跳到課程查詢</a>
   <header class="site-header wrap">
     <a href="./" class="brand"><span class="logo" aria-hidden="true">深</span>深坑活力 <b>Go</b></a>
-    <nav aria-label="主要導覽"><a href="#classes">找課程</a><a href="#sources">在地資源</a><a class="publish-link" href="#publish">刊登課程 <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="主要導覽"><a href="#classes">找課程</a><a href="#sources">在地資源</a><a class="publish-link" href="#publish">刊登／追蹤</a></nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -33,10 +34,11 @@
         <div class="quick-filters" aria-label="常用篩選"><button type="button" data-quick="all" aria-pressed="true">全部近期課程</button><button type="button" data-quick="evening" aria-pressed="false">晚間課程</button><button type="button" data-quick="weekend" aria-pressed="false">週末課程</button><button type="button" data-quick="archive" aria-pressed="false">已截止／歷史紀錄</button></div>
         <form class="filters" id="filters" role="search" aria-label="篩選深坑課程">
           <label>關鍵字<input name="q" type="search" placeholder="課名、老師、地點"></label>
-          <label>類型<select name="category"><option value="">不限類型</option><option>運動健身</option><option>舞蹈律動</option><option>藝文手作</option></select></label>
+          <label>類型<select name="category"><option value="">不限類型</option><option>運動健身</option><option>舞蹈律動</option><option>瑜伽伸展</option><option>球類</option><option>健走戶外</option><option>樂齡學習</option><option>藝文手作</option><option>其他</option></select></label>
           <label>星期<select name="day"><option value="">不限星期</option><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="0">星期日</option></select></label>
         </form>
         <p class="result-count" id="count" role="status" aria-live="polite"></p>
+        <p id="catalog-status" class="muted" hidden>社區投稿暫時無法載入，畫面仍提供原本核對過的課程。</p>
         <div class="card-grid" id="results"></div>
         <noscript><p>開啟 JavaScript 可篩選課程，也可直接看 <a href="https://ckcc.twcu.org.tw/course/m_course_list.php?s=14bdc85d66fe7ba3f029c0562013513b">崇光社大春季課表</a> 或下方在地資源。</p></noscript>
       </div>
@@ -55,17 +57,8 @@
     </section>
 
     <section class="publish" id="publish" aria-labelledby="publish-title"><div class="wrap publish-grid">
-      <div><p class="eyebrow">給老師、社團與主辦方</p><h2 id="publish-title">讓附近的人找得到你的課</h2><p>把課名、時段、地點、費用和公開報名方式整理成一篇貼文，再貼到「深坑活力 Go」社團。也歡迎用同樣方式提供更正。</p><p class="muted">草稿在這個頁面產生。貼文請到社團自行送出，並遵守社團規則。</p></div>
-      <form id="listing" class="listing">
-        <label>課程名稱<input name="title" required maxlength="90" placeholder="例：週末初階匹克球"></label>
-        <label>老師或主辦單位<input name="host" required maxlength="90"></label>
-        <label>日期與時段<input name="when" required maxlength="110" placeholder="例：3 月 7 日起，每週日 19:00–20:40"></label>
-        <label>上課地點<input name="where" required maxlength="120"></label>
-        <label>費用<input name="fee" required maxlength="80" placeholder="例：免費、每堂 200 元"></label>
-        <label>公開報名方式<input name="signup" required maxlength="260" placeholder="報名連結、主辦官方帳號或公開電話"></label>
-        <div class="listing-bottom"><button class="button primary" type="submit">產生刊登草稿</button><a href="https://www.facebook.com/groups/29089552840727475" target="_blank" rel="noopener noreferrer">開啟 Facebook 社團 ↗</a></div>
-        <div id="draft-area" class="draft-area" hidden><label>可編輯的貼文草稿<textarea id="draft" rows="8"></textarea></label><button class="button outline" id="copy" type="button">複製草稿</button><p role="status" id="draft-status"></p></div>
-      </form>
+      <div><p class="eyebrow">給老師、社團與主辦方</p><h2 id="publish-title">讓附近的人找得到你的課</h2><p>填寫課名、日期、地點、費用與公開報名方式。送出後保存查詢碼，審核通過就會出現在這份課表。</p></div>
+      <div class="listing"><div class="listing-bottom"><a class="button primary" href="https://shenkeng-course-intake.jingmeigpt.chatgpt.site/">填寫課程投稿</a><a class="button outline" href="https://shenkeng-course-intake.jingmeigpt.chatgpt.site/track">查詢投稿進度</a></div><p class="wide"><a href="https://shenkeng-course-intake.jingmeigpt.chatgpt.site/manage">管理者入口</a></p></div>
     </div></section>
   </main>
   <footer class="site-footer wrap"><div><strong>深坑活力 Go</strong><p>民間整理的課程資訊站。報名、費用與名額以主辦單位公告為準。</p></div><p>照片：<a href="https://www.flickr.com/photos/17352537@N00/196202854/">Prince Roy</a>，<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>（裁切並轉檔）</p></footer>

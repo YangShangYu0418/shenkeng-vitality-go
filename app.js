@@ -11,6 +11,7 @@ const taipei = new Intl.DateTimeFormat('sv-SE', {
 const clean = value => String(value ?? '').normalize('NFKC').trim().toLocaleLowerCase();
 const dateLabel = value => value.replaceAll('-', '/');
 let quick = 'all';
+let submittedCourses = [];
 
 function registration(course, now) {
   if (course.archived || now.slice(0, 10) > (course.ends || course.closes)) {
@@ -63,7 +64,7 @@ function render() {
   const q = clean(fields.get('q'));
   const category = fields.get('category');
   const day = fields.get('day');
-  const visible = courses.map(course => ({ course, state: registration(course, now) })).filter(({ course, state }) => {
+  const visible = [...submittedCourses, ...courses].map(course => ({ course, state: registration(course, now) })).filter(({ course, state }) => {
     if (Boolean(state.archive) !== (quick === 'archive')) return false;
     if (quick === 'evening' && course.period !== 'evening') return false;
     if (quick === 'weekend' && ![0, 6].includes(course.day)) return false;
@@ -95,31 +96,18 @@ quickButtons.forEach(button => button.addEventListener('click', () => {
 }));
 render();
 
-const listing = document.querySelector('#listing');
-const draft = document.querySelector('#draft');
-const draftStatus = document.querySelector('#draft-status');
-listing.addEventListener('submit', event => {
-  event.preventDefault();
-  const fields = new FormData(listing);
-  const names = ['課名', '主辦／老師', '日期與時段', '地點', '費用', '公開報名方式'];
-  const values = [...fields.values()].map(value => value.trim());
-  if (values.some(value => !value)) {
-    const input = [...listing.querySelectorAll('input')].find(element => !element.value.trim());
-    input.value = '';
-    input.reportValidity();
-    return;
-  }
-  draft.value = `【深坑課程｜${values[0]}】\n${names.slice(1).map((name, index) => `${name}：${values[index + 1]}`).join('\n')}`;
-  draftStatus.textContent = '';
-  document.querySelector('#draft-area').hidden = false;
-  draft.focus();
-});
-document.querySelector('#copy').addEventListener('click', async () => {
+async function loadCatalog() {
   try {
-    await navigator.clipboard.writeText(draft.value);
-    draftStatus.textContent = '已複製草稿。可到 Facebook 社團貼上。';
+    const response = await fetch('https://shenkeng-course-intake.jingmeigpt.chatgpt.site/catalog', { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error('catalog unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data.courses)) throw new Error('invalid catalog');
+    submittedCourses = data.courses.filter(course => {
+      try { return new URL(course.source).protocol === 'https:'; } catch { return false; }
+    });
+    render();
   } catch {
-    draft.select();
-    draftStatus.textContent = '已選取草稿，請使用裝置的複製功能。';
+    document.querySelector('#catalog-status').hidden = false;
   }
-});
+}
+loadCatalog();

@@ -84,7 +84,7 @@ dd, .signup-note { overflow-wrap: anywhere; }
 .publish-grid p:not(.eyebrow) { margin-top: 10px; }
 .listing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .listing-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.listing-bottom, .draft-area { grid-column: 1 / -1; }
+.listing-bottom, .listing .wide { grid-column: 1 / -1; }
 .draft-area button { margin-top: 8px; }
 .site-footer { display: flex; justify-content: space-between; align-items: start; gap: 12px 25px; flex-wrap: wrap; padding-block: 24px 30px; font-size: .91rem; }
 .site-footer p { color: var(--muted); }
