@@ -5,8 +5,12 @@ const spring = {
   opens: '2026-12-21T09:00',
   closes: '2027-04-29',
   period: 'evening',
-  signup: '個人現場報名自 12/21 起。網路報名同日 14:00 起，部分課程限現場。請以主辦公告及個別課程狀態為準。',
-  announcement: 'https://ckccckgsh.wixsite.com/ckccckgsh',
+  signupWindows: [
+    { label: '現場報名', from: '2026/12/21', until: '2027/04/29' },
+    { label: '網路報名', from: '2026/12/21 14:00', until: '2027/03/19 20:00' },
+  ],
+  signup: '以上為春季班公告時間，部分課程限現場。請向主辦確認這堂課的名額及報名方式。',
+  announcement: 'https://ckccckgsh.wixsite.com/ckccckgsh/%E5%A0%B1%E5%90%8D%E6%B5%81%E7%A8%8B-1',
 };
 
 export const courses = [

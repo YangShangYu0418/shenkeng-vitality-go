@@ -14,10 +14,10 @@ let quick = 'all';
 let submittedCourses = [];
 
 function registration(course, now) {
-  if (course.archived || now.slice(0, 10) > (course.ends || course.closes)) {
+  if (course.archived || now.slice(0, 10) > (course.closes || course.ends)) {
     return { archive: true, badge: '已截止／歷史', link: '看原始公告' };
   }
-  if (now < course.opens) return { badge: '即將開放個人報名', link: '查看主辦課程頁' };
+  if (course.opens && now < course.opens) return { badge: '即將開放個人報名', link: '查看主辦課程頁' };
   return { badge: '名額請洽主辦', link: '前往主辦查報名' };
 }
 
@@ -45,6 +45,11 @@ function renderCard(course, state) {
   pair(details, course.ends ? '日期' : '開課', [course.starts, course.ends !== course.starts && course.ends].filter(Boolean).map(dateLabel).join(' ～ '));
   pair(details, '地點', course.place);
   pair(details, '費用', course.fee);
+  if (course.signupWindows) {
+    for (const { label, from, until } of course.signupWindows) pair(details, label, `${from} ～ ${until}`);
+  } else if (course.closes) {
+    pair(details, '報名截止', dateLabel(course.closes));
+  }
   card.querySelector('.signup-note').textContent = course.signup;
   const source = card.querySelector('.source-link');
   source.href = course.source;
@@ -77,7 +82,7 @@ function render() {
   if (!visible.length) {
     const empty = document.createElement('p');
     empty.className = 'empty';
-    empty.append('目前沒有符合條件的已查證課程。可調整篩選，或到');
+    empty.append('目前沒有符合條件的課程。可調整篩選，或到');
     const link = document.createElement('a');
     link.href = '#sources';
     link.textContent = '在地資源';
@@ -106,6 +111,8 @@ async function loadCatalog() {
       try { return new URL(course.source).protocol === 'https:'; } catch { return false; }
     });
     render();
+    const linkedCourse = submittedCourses.find(course => location.hash === '#' + course.id);
+    if (linkedCourse) document.getElementById(linkedCourse.id)?.scrollIntoView();
   } catch {
     document.querySelector('#catalog-status').hidden = false;
   }
