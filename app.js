@@ -34,6 +34,13 @@ function pair(list, label, value) {
 function renderCard(course, state) {
   const card = cardTemplate.content.firstElementChild.cloneNode(true);
   card.id = course.id;
+  const art = { aerobics: 'aerobics', floral: 'floral', dance: 'aerobics', 'tea-walk': 'shenkeng' }[course.id];
+  if (art) {
+    const image = new Image(108,108);
+    image.alt = '';
+    image.src = './' + art + '.webp';
+    card.querySelector('.course-head').prepend(image);
+  }
   card.querySelector('.category').textContent = course.category;
   const badge = card.querySelector('.badge');
   badge.textContent = state.badge;

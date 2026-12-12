@@ -14,30 +14,30 @@
 <body>
   <a class="skip" href="#classes">跳到課程查詢</a>
   <header class="site-header wrap">
-    <a href="./" class="brand"><span class="logo" aria-hidden="true">深</span>深坑活力 <b>Go</b></a>
-    <nav aria-label="主要導覽"><a href="#classes">找課程</a><a href="#sources">在地資源</a><a class="publish-link" href="#publish">刊登／追蹤</a></nav>
+    <a href="./" class="brand"><span class="logo" aria-hidden="true"></span>深坑活力 <b>Go</b></a>
+    <nav aria-label="主要導覽"><a href="#classes">找課程</a><a href="#sources">在地資源</a><a href="https://shenkeng-course-intake.jingmeigpt.chatgpt.site/track">查詢進度</a><a class="publish-link" href="https://shenkeng-course-intake.jingmeigpt.chatgpt.site/"><span aria-hidden="true">＋</span>刊登課程</a></nav>
   </header>
   <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> 新北深坑・民間課程資訊站</p>
-        <h1 id="hero-title">在深坑，<br>一起<span>動起來。</span></h1>
-        <p class="hero-description">想找下班後的運動課、週末的活動，或陪家人一起上課？在這裡查時間、地點和費用，再到主辦單位報名。</p>
-        <div class="hero-actions"><a href="#classes" class="button primary">找在地課程 <span aria-hidden="true">↓</span></a><a href="#publish" class="button outline">我是老師／主辦方</a></div>
-      </div>
-      <figure class="hero-photo"><img src="./shenkeng.webp" width="640" height="592" alt="從深坑老街附近往景美溪望去，溪水映著山城與河岸街屋" fetchpriority="high"><figcaption>深坑・景美溪畔</figcaption></figure>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap"><div class="hero-copy">
+        <p class="eyebrow">新北市深坑區・在地課程指南</p>
+        <h1 id="hero-title">在深坑，<br>一起<span>動起來！</span></h1>
+        <p class="hero-description">從晚間運動到週末手作，找一堂喜歡的課。</p>
+        <div class="hero-actions"><a href="#classes" class="button primary"><i class="search-icon" aria-hidden="true"></i>找在地課程</a><a href="#publish" class="button outline">我是老師／主辦方</a></div>
+      </div></div>
+      <img class="hero-art" src="./river-run.webp" width="1774" height="887" alt="深坑山景與老街旁，居民沿著河岸慢跑、騎單車的插畫" fetchpriority="high">
     </section>
 
     <section id="classes" class="directory" aria-labelledby="class-title">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">課程與活動</p><h2 id="class-title">找一堂適合你的課</h2></div><p class="muted" id="checked"></p></div>
-        <div class="quick-filters" aria-label="常用篩選"><button type="button" data-quick="all" aria-pressed="true">全部近期課程</button><button type="button" data-quick="evening" aria-pressed="false">晚間課程</button><button type="button" data-quick="weekend" aria-pressed="false">週末課程</button><button type="button" data-quick="archive" aria-pressed="false">已截止／歷史紀錄</button></div>
+        <div class="section-head"><h2 id="class-title">在地課程</h2>
+        <div class="quick-filters" aria-label="常用篩選"><button type="button" data-quick="all" aria-pressed="true">全部近期課程</button><button type="button" data-quick="evening" aria-pressed="false">晚間課程</button><button type="button" data-quick="weekend" aria-pressed="false">週末課程</button><button type="button" data-quick="archive" aria-pressed="false">歷史紀錄</button></div></div>
         <form class="filters" id="filters" role="search" aria-label="篩選深坑課程">
           <label>關鍵字<input name="q" type="search" placeholder="課名、老師、地點"></label>
           <label>類型<select name="category"><option value="">不限類型</option><option>運動健身</option><option>舞蹈律動</option><option>瑜伽伸展</option><option>球類</option><option>健走戶外</option><option>樂齡學習</option><option>藝文手作</option><option>其他</option></select></label>
           <label>星期<select name="day"><option value="">不限星期</option><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="0">星期日</option></select></label>
         </form>
-        <p class="result-count" id="count" role="status" aria-live="polite"></p>
+        <div class="result-meta"><p class="result-count" id="count" role="status" aria-live="polite"></p><p class="muted" id="checked"></p></div>
         <p id="catalog-status" class="muted" hidden>社區投稿暫時無法載入，畫面仍提供原本核對過的課程。</p>
         <div class="card-grid" id="results"></div>
         <noscript><p>開啟 JavaScript 可篩選課程，也可直接看 <a href="https://ckcc.twcu.org.tw/course/m_course_list.php?s=14bdc85d66fe7ba3f029c0562013513b">崇光社大春季課表</a> 或下方在地資源。</p></noscript>
@@ -63,6 +63,19 @@
     </div></section>
   </main>
   <footer class="site-footer wrap"><div><strong>深坑活力 Go</strong><p>民間整理的課程資訊站。報名、費用與名額以主辦單位公告為準。</p></div><p>照片：<a href="https://www.flickr.com/photos/17352537@N00/196202854/">Prince Roy</a>，<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>（裁切並轉檔）</p></footer>
-  <template id="class-card"><article class="course-card"><div class="card-top"><span class="category"></span><span class="badge"></span></div><h3></h3><p class="organizer muted"></p><dl></dl><p class="signup-note"></p><div class="card-links"><a class="button outline source-link" target="_blank" rel="noopener noreferrer"></a><a class="announcement-link" target="_blank" rel="noopener noreferrer" hidden>招生與報名方式 ↗</a></div></article></template>
+  <template id="class-card">
+    <article class="course-card">
+      <div class="course-head">
+        <div class="course-title">
+          <div class="card-top"><span class="category"></span><span class="badge"></span></div>
+          <h3></h3>
+          <p class="organizer muted"></p>
+        </div>
+      </div>
+      <dl></dl>
+      <p class="signup-note"></p>
+      <div class="card-links"><a class="button primary source-link" target="_blank" rel="noopener noreferrer"></a><a class="announcement-link" target="_blank" rel="noopener noreferrer" hidden>招生與報名方式 ↗</a></div>
+    </article>
+  </template>
 </body>
 </html>
