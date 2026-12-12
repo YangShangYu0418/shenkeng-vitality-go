@@ -110,7 +110,7 @@ render();
 
 async function loadCatalog() {
   try {
-    const response = await fetch('https://shenkeng-course-intake.jingmeigpt.chatgpt.site/catalog', { signal: AbortSignal.timeout(8000) });
+    const response = await fetch('https://youqiu.rabbitbabycar.workers.dev/catalog', { signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('catalog unavailable');
     const data = await response.json();
     if (!Array.isArray(data.courses)) throw new Error('invalid catalog');
